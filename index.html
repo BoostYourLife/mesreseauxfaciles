@@ -106,6 +106,17 @@
   .moi p{margin-top:12px;max-width:640px}
   .offre .gratuit{font-size:15px;color:var(--gris);margin-top:4px}
   @media (max-width:820px){.moi .conteneur{grid-template-columns:1fr;gap:24px;justify-items:start}.photo,.photo-vide{width:150px;height:150px}}
+
+  /* Ce que ça vous apporte */
+  .apports{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+  .apport{background:var(--fond-doux);border-radius:var(--rayon);padding:26px;border-left:6px solid var(--ocre)}
+  .apport p{color:var(--gris);margin-top:6px}
+  .calcul{margin-top:28px;background:var(--noir);color:var(--blanc);border-radius:var(--rayon);padding:30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .calcul .gros{font-size:56px;font-weight:800;color:var(--ocre);line-height:1;white-space:nowrap}
+  .calcul p{color:#CFCBC3}
+  .calcul strong{color:var(--blanc)}
+  .honnete{font-size:15px;color:var(--gris);margin-top:16px;max-width:760px}
+  @media (max-width:820px){.apports{grid-template-columns:1fr}.calcul{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -164,6 +175,36 @@
     </div>
   </section>
 
+  <section id="apport">
+    <div class="conteneur">
+      <h2>Ce que ça vous apporte</h2>
+      <p class="sous">Trois publications par semaine, ce n'est pas un but. C'est le moyen d'obtenir ceci :</p>
+      <div class="apports">
+        <div class="apport">
+          <h3>Un institut qui inspire confiance</h3>
+          <p>Avant de réserver, une cliente regarde votre Instagram. Un compte vivant rassure ; un compte muet depuis des mois fait douter, même si votre agenda est plein.</p>
+        </div>
+        <div class="apport">
+          <h3>On pense à vous au bon moment</h3>
+          <p>Personne ne réserve parce qu'il a vu une publication. On réserve quand on a besoin d'un soin, et on pense alors à l'institut qu'on voit passer chaque semaine.</p>
+        </div>
+        <div class="apport">
+          <h3>Des creux d'agenda qui se remplissent</h3>
+          <p>Une place libre mardi, des cartes cadeaux pour Noël, un nouveau soin : une publication ciblée fait bouger l'agenda là où vous en avez besoin.</p>
+        </div>
+        <div class="apport">
+          <h3>Votre savoir-faire mis en avant</h3>
+          <p>Les semaines sans actualité, je publie des conseils de votre métier, vérifiés et relus par vous. Une cliente qui apprend quelque chose se dit : « elle s'y connaît ».</p>
+        </div>
+      </div>
+      <div class="calcul">
+        <div class="gros">99 € = 2 soins</div>
+        <div><p><strong>Une ou deux clientes de plus par mois suffisent à rembourser l'abonnement.</strong> Et une cliente qui revient, elle revient souvent.</p></div>
+      </div>
+      <p class="honnete">Pour être honnête avec vous : personne ne peut garantir un nombre de nouvelles clientes. Ce que je vous propose, c'est de choisir ensemble un objectif chaque mois (remplir les mardis, vendre des cartes cadeaux…) et de le suivre dans votre bilan mensuel. Au bout de trois mois, vous savez si ça marche pour vous.</p>
+    </div>
+  </section>
+
   <section id="tarif">
     <div class="conteneur">
       <h2>Un tarif simple</h2>
@@ -177,6 +218,8 @@
             <li>Facebook et Instagram</li>
             <li>Textes écrits dans votre ton, même le second degré</li>
             <li>Visuels adaptés à votre institut</li>
+            <li>Conseils beauté de votre métier, vérifiés</li>
+            <li>Un objectif suivi chaque mois</li>
             <li>Validation facultative avant parution</li>
             <li>Bilan mensuel</li>
             <li>Résiliable à tout moment</li>
