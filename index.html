@@ -55,6 +55,12 @@
   .apercu .image strong{font-size:28px;line-height:1.1}
   .apercu .image strong em{font-style:normal;color:var(--ocre)}
   .apercu .texte{padding:14px;font-size:14px}
+  .apercu .image.illus{background-size:cover;background-position:center;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  /* Exemples de publications en photo */
+  .exemples{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  .exemple{aspect-ratio:4/5;border-radius:var(--rayon);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px;color:var(--blanc);font-weight:700;font-size:17px;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .exemples-note{font-size:13px;color:var(--gris);margin-top:10px}
+  @media (max-width:860px){.exemples{grid-template-columns:1fr 1fr}}
   .apercu .texte b{font-weight:600}
 
   section{padding:70px 0}
@@ -116,7 +122,7 @@
   .calcul p{color:#CFCBC3}
   .calcul strong{color:var(--blanc)}
   .honnete{font-size:15px;color:var(--gris);margin-top:16px;max-width:760px}
-  @media (max-width:820px){.apports{grid-template-columns:1fr}.calcul{grid-template-columns:1fr;gap:12px}}
+  @media (max-width:820px){.apports{grid-template-columns:1fr}.calcul{grid-template-columns:1fr;gap:12px;padding:24px}.calcul .gros{font-size:clamp(36px,11vw,56px)}}
 </style>
 </head>
 <body>
@@ -145,7 +151,7 @@
           <div class="pastille"></div>
           <div><div class="nom">Institut Exemple</div><div class="lieu">Arras</div></div>
         </div>
-        <div class="image"><strong>Nouveau : le soin <em>éclat d'hiver</em></strong></div>
+        <div class="image illus" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(images/pub-08-geste.jpg)"><strong>Nouveau : le soin <em>éclat d'hiver</em></strong></div>
         <div class="texte"><b>Institut Exemple</b> Le froid tire les traits, votre peau le sent aussi. Ce mois-ci, notre soin éclat d'hiver est à 45 €. Réservez directement en message ou au téléphone.</div>
       </div>
     </div>
@@ -197,6 +203,13 @@
           <p>Les semaines sans actualité, je publie des conseils de votre métier, vérifiés et relus par vous. Une cliente qui apprend quelque chose se dit : « elle s'y connaît ».</p>
         </div>
       </div>
+      <div class="exemples" aria-label="Exemples de publications">
+        <div class="exemple" role="img" aria-label="Une place libre mardi" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(images/pub-09-mardi.jpg)">Une place libre mardi</div>
+        <div class="exemple" role="img" aria-label="Les cartes cadeaux de Noël" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(images/pub-07-cartes-cadeaux.jpg)">Les cartes cadeaux de Noël</div>
+        <div class="exemple" role="img" aria-label="Un nouveau soin" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(images/pub-06-nouveau-soin.jpg)">Un nouveau soin</div>
+        <div class="exemple" role="img" aria-label="Vos horaires des fêtes" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(images/pub-05-horaires.jpg)">Vos horaires des fêtes</div>
+      </div>
+      <p class="exemples-note">Photos d'illustration créées pour l'exemple. Pour votre institut, je pars de vos propres photos.</p>
       <div class="calcul">
         <div class="gros">99 € = 2 soins</div>
         <div><p><strong>Une ou deux clientes de plus par mois suffisent à rembourser l'abonnement.</strong> Et une cliente qui revient, elle revient souvent.</p></div>
