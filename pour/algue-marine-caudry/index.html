@@ -173,5 +173,13 @@
   <div class="conteneur">Page de démonstration préparée par Mes réseaux faciles, un service Studio TYC. Les textes s'appuient sur les informations publiques du site alguemarine.fr. Les visuels sont créés pour l'exemple. Thalgo et Pupa sont des marques de leurs propriétaires, citées parce que l'institut les utilise.<br><a href="../../mentions-legales.html" target="_blank" rel="noopener" style="color:inherit">Mentions légales</a> · <a href="../../desinscription.html" target="_blank" rel="noopener" style="color:inherit">Ne plus recevoir de message</a></div>
 </footer>
 
+<script>
+// Compte la visite de cette page (nom de la page et heure seulement, sans cookie ni adresse IP).
+// Les aperçus de Thierry ne comptent pas : ajouter ?apercu à l'adresse.
+if(location.search.indexOf('apercu')<0)setTimeout(function(){
+  var p=location.pathname.split('/').filter(Boolean).pop()||'';
+  fetch('https://n8n.boostyourlife.me/webhook/pac-visite',{method:'POST',body:new URLSearchParams({page:p}),keepalive:true}).catch(function(){});
+},3000);
+</script>
 </body>
 </html>
