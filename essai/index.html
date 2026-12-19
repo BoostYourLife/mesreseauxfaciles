@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes réseaux faciles · Vos réseaux sociaux en pilotage auto</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Trois publications par semaine sur Facebook et Instagram pour votre institut, sans y passer vos soirées. 99 € par mois, sans engagement.">
+<link rel="stylesheet" href="../polices/polices.css">
+<style>
+  /* ===== À modifier facilement : palette noir, ocre, blanc ===== */
+  :root{
+    --blanc:#FFFFFF; --fond-doux:#F6F5F2; --noir:#141414; --noir-carte:#232323;
+    --gris:#55524C; --gris-clair:#D9D6CF; --ocre:#FFB62A; --ocre-fonce:#E89E10;
+    --rayon:18px;
+  }
+  /* Paiement : les boutons « Commencer » ouvrent un mail en attendant le lien Stripe (à remplacer : mailto ...Je%20souhaite%20commencer) */
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--blanc);color:var(--noir);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+  a{color:inherit}
+  .conteneur{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  h1{font-size:clamp(34px,6vw,58px)}
+  h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+  h3{font-size:21px;margin-bottom:6px}
+  .sous{color:var(--gris);font-size:18px;max-width:620px}
+  .surligne{white-space:nowrap;background:var(--ocre);color:var(--noir);padding:0 .18em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  header{padding:18px 0;border-bottom:1px solid var(--gris-clair)}
+  header .conteneur{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+  .logo span{background:var(--ocre);padding:0 6px;border-radius:6px}
+  .lien-discret{font-size:15px;color:var(--gris)}
+
+  .bouton{display:inline-block;background:var(--ocre);color:var(--noir);text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px;transition:background .2s}
+  .bouton:hover{background:var(--ocre-fonce)}
+  .bouton.secondaire{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+  .bouton.secondaire:hover{background:var(--noir);color:var(--blanc)}
+
+  .accroche{padding:56px 0 70px}
+  .accroche .conteneur{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .accroche p.sous{margin:20px 0 30px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .petit{font-size:14px;color:var(--gris);margin-top:14px}
+
+  /* Aperçu de publication */
+  .apercu{background:var(--blanc);border-radius:var(--rayon);box-shadow:0 18px 50px rgba(0,0,0,.14);overflow:hidden;max-width:380px;justify-self:center;width:100%;border:1px solid var(--gris-clair)}
+  .apercu .entete{display:flex;align-items:center;gap:10px;padding:12px 14px}
+  .apercu .pastille{width:34px;height:34px;border-radius:50%;background:var(--ocre)}
+  .apercu .nom{font-weight:600;font-size:14px}
+  .apercu .lieu{font-size:12px;color:var(--gris)}
+  .apercu .image{aspect-ratio:4/5;background:linear-gradient(160deg,#3a3a3a,var(--noir));display:flex;align-items:flex-end;padding:22px;color:var(--blanc)}
+  .apercu .image strong{font-size:28px;line-height:1.1}
+  .apercu .image strong em{font-style:normal;color:var(--ocre)}
+  .apercu .texte{padding:14px;font-size:14px}
+  .apercu .image.illus{background-size:cover;background-position:center;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  /* Exemples de publications en photo */
+  .exemples{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  .exemple{aspect-ratio:4/5;border-radius:var(--rayon);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px;color:var(--blanc);font-weight:700;font-size:17px;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .exemples-note{font-size:13px;color:var(--gris);margin-top:10px}
+  @media (max-width:860px){.exemples{grid-template-columns:1fr 1fr}}
+  .apercu .texte b{font-weight:600}
+
+  section{padding:70px 0}
+  .fond-doux{background:var(--fond-doux)}
+  .fond-noir{background:var(--noir);color:var(--blanc)}
+  .fond-noir .sous{color:#CFCBC3}
+  .grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .carte{background:var(--noir-carte);border-radius:var(--rayon);padding:26px}
+  .numero{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--ocre);color:var(--noir);font-weight:700;align-items:center;justify-content:center;margin-bottom:14px}
+  .carte p{color:#CFCBC3}
+
+  .prix{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  .offre{background:var(--blanc);border-radius:var(--rayon);padding:32px;border:2px solid var(--gris-clair)}
+  .offre.principale{border:3px solid var(--noir);box-shadow:8px 8px 0 var(--ocre)}
+  .montant{font-size:52px;font-weight:800;margin:10px 0 2px;letter-spacing:-.02em}
+  .montant small{font-size:17px;font-weight:500;color:var(--gris);letter-spacing:0}
+  .offre ul{list-style:none;margin:20px 0 26px}
+  .offre li{padding:7px 0 7px 30px;position:relative}
+  .offre li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:9px;border-left:3px solid var(--noir);border-bottom:3px solid var(--noir);transform:rotate(-45deg)}
+
+  .faq details{background:var(--blanc);border:1px solid var(--gris-clair);border-radius:14px;padding:18px 22px;margin-top:12px}
+  .faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex-shrink:0;font-weight:800;font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{margin-top:10px;color:var(--gris)}
+
+  .final{text-align:center}
+  .final .sous{margin:0 auto 28px}
+  .final .actions{justify-content:center}
+  .fond-noir .bouton.secondaire{color:var(--blanc);border-color:var(--blanc)}
+  .fond-noir .bouton.secondaire:hover{background:var(--blanc);color:var(--noir)}
+
+  footer{padding:36px 0;font-size:14px;color:var(--gris);border-top:1px solid var(--gris-clair)}
+  footer .conteneur{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+  @media (max-width:820px){
+    .accroche .conteneur,.prix{grid-template-columns:1fr}
+    .grille3{grid-template-columns:1fr}
+    .accroche{padding:30px 0 50px}
+    section{padding:54px 0}
+    .offre.principale{box-shadow:6px 6px 0 var(--ocre)}
+  }
+
+  /* La personne derrière le service : remplacer .photo-vide par <img class="photo" src="photo.jpg" alt="Thierry"> */
+  .moi .conteneur{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+  .photo,.photo-vide{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:8px 8px 0 var(--ocre)}
+  .photo-vide{border:3px dashed var(--gris);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gris);font-weight:600;font-size:15px;background:var(--fond-doux)}
+  .moi p{margin-top:12px;max-width:640px}
+  .offre .gratuit{font-size:15px;color:var(--gris);margin-top:4px}
+  @media (max-width:820px){.moi .conteneur{grid-template-columns:1fr;gap:24px;justify-items:start}.photo,.photo-vide{width:150px;height:150px}}
+
+  /* Ce que ça vous apporte */
+  .apports{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+  .apport{background:var(--fond-doux);border-radius:var(--rayon);padding:26px;border-left:6px solid var(--ocre)}
+  .apport p{color:var(--gris);margin-top:6px}
+  .calcul{margin-top:28px;background:var(--noir);color:var(--blanc);border-radius:var(--rayon);padding:30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .calcul .gros{font-size:56px;font-weight:800;color:var(--ocre);line-height:1;white-space:nowrap}
+  .calcul p{color:#CFCBC3}
+  .calcul strong{color:var(--blanc)}
+  .honnete{font-size:15px;color:var(--gris);margin-top:16px;max-width:760px}
+  @media (max-width:820px){.apports{grid-template-columns:1fr}.calcul{grid-template-columns:1fr;gap:12px;padding:24px}.calcul .gros{font-size:clamp(36px,11vw,56px)}}
+
+  /* ===== Version animée (essai) ===== */
+  /* Ouverture */
+  .ouverture{position:fixed;inset:0;z-index:50;background:var(--noir);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s,visibility .5s}
+  .ouverture.fini{opacity:0;visibility:hidden}
+  .ouverture .logo{color:var(--blanc);font-size:clamp(26px,6vw,40px)}
+  .ouverture .logo span{display:inline-block;color:var(--noir);transform:translateY(30px) rotate(-6deg);opacity:0;animation:arrive .6s .25s cubic-bezier(.2,1.4,.4,1) forwards}
+  .ouverture .barre{width:160px;height:3px;background:#333;border-radius:3px;overflow:hidden}
+  .ouverture .barre i{display:block;height:100%;width:0;background:var(--ocre);animation:charge 1s .1s ease forwards}
+  @keyframes arrive{to{transform:none;opacity:1}}
+  @keyframes charge{to{width:100%}}
+
+  /* Apparition au défilement */
+  .apparait{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .apparait.vu{opacity:1;transform:none}
+  .retard1{transition-delay:.12s}.retard2{transition-delay:.24s}.retard3{transition-delay:.36s}
+
+  /* Téléphone */
+  .telephone{position:relative;width:300px;max-width:100%;aspect-ratio:9/18.5;background:var(--noir);border-radius:42px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.25),inset 0 0 0 2px #3a3a3a;justify-self:center}
+  .telephone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:var(--noir);border-radius:20px;z-index:3}
+  .ecran{position:relative;height:100%;background:var(--blanc);border-radius:32px;overflow:hidden}
+  .ecran .barre-ig{position:absolute;top:0;left:0;right:0;z-index:2;background:rgba(255,255,255,.94);padding:46px 16px 10px;font-weight:800;font-size:18px;border-bottom:1px solid var(--gris-clair)}
+  .fil{position:absolute;left:0;right:0;top:86px;animation:defile 22s linear infinite}
+  .fil:hover{animation-play-state:paused}
+  @keyframes defile{to{transform:translateY(-50%)}}
+  .post .entete{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:600}
+  .post .entete i{width:26px;height:26px;border-radius:50%;background:var(--ocre);flex-shrink:0}
+  .post .img{aspect-ratio:4/5;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px;color:var(--blanc);font-weight:700;font-size:16px;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .post .bas{display:flex;gap:10px;padding:8px 12px 14px;font-size:12px;color:var(--gris);align-items:center}
+  .coeur{width:20px;height:20px;fill:none;stroke:var(--noir);stroke-width:2}
+  .scene-tel{position:relative;justify-self:center}
+  .bulle{position:absolute;z-index:4;background:var(--blanc);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.16);display:flex;align-items:center;gap:8px;white-space:nowrap;opacity:0;animation:bulle 9s infinite}
+  .bulle b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--ocre);align-items:center;justify-content:center;font-size:12px}
+  .bulle.b1{left:-70px;top:22%;animation-delay:1.6s}
+  .bulle.b2{right:-60px;top:48%;animation-delay:4.6s}
+  .bulle.b3{left:-40px;bottom:12%;animation-delay:7.2s}
+  @keyframes bulle{0%{opacity:0;transform:translateY(14px) scale(.9)}6%,30%{opacity:1;transform:none}38%,100%{opacity:0;transform:translateY(-10px)}}
+  @media (max-width:820px){.bulle.b1{left:-10px}.bulle.b2{right:-10px}.bulle.b3{left:0}.telephone{width:260px}}
+
+  /* Semaine type */
+  .semaine{margin-top:40px;background:var(--noir-carte);border-radius:var(--rayon);padding:24px}
+  .semaine h3{margin-bottom:16px}
+  .jours{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .jour{background:#2d2d2d;border-radius:12px;min-height:150px;padding:8px;font-size:13px;color:#CFCBC3;display:flex;flex-direction:column;gap:8px}
+  .jour .vignette{aspect-ratio:4/5;border-radius:8px;background-size:cover;background-position:center;opacity:0;transform:translateY(-40px) rotate(-4deg)}
+  .jour .ok{font-size:11px;color:var(--ocre);font-weight:700;opacity:0}
+  .semaine.vu .vignette{animation:tombe .6s cubic-bezier(.2,1.3,.4,1) forwards}
+  .semaine.vu .ok{animation:apparait .4s forwards}
+  .semaine.vu .j2 .vignette{animation-delay:.2s}.semaine.vu .j2 .ok{animation-delay:.7s}
+  .semaine.vu .j4 .vignette{animation-delay:.6s}.semaine.vu .j4 .ok{animation-delay:1.1s}
+  .semaine.vu .j6 .vignette{animation-delay:1s}.semaine.vu .j6 .ok{animation-delay:1.5s}
+  @keyframes tombe{to{opacity:1;transform:none}}
+  @keyframes apparait{to{opacity:1}}
+  @media (max-width:620px){.jours{grid-template-columns:repeat(7,1fr);gap:4px}.jour{min-height:110px;padding:4px;font-size:11px}.jour .ok{font-size:9px}}
+
+  /* Exemples qui s'inclinent */
+  .exemple{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+  .exemple:hover{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.2)}
+
+  /* Contact animé */
+  .contact .conteneur{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .formulaire{display:grid;gap:14px;margin-top:24px}
+  .formulaire .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .formulaire label{font-size:14px;font-weight:600;display:grid;gap:6px}
+  .formulaire input,.formulaire textarea{font:inherit;font-size:16px;padding:13px 15px;border:2px solid var(--gris-clair);border-radius:12px;background:var(--blanc);transition:border-color .2s}
+  .formulaire input:focus,.formulaire textarea:focus{outline:none;border-color:var(--ocre)}
+  .formulaire textarea{min-height:120px;resize:vertical}
+  .formulaire button{border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:start}
+  .formulaire .consent{font-weight:400;font-size:13px;color:var(--gris);display:flex;gap:10px;align-items:flex-start}
+  .formulaire .consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+  .contact .post .img{background:linear-gradient(150deg,var(--ocre),#F28C28 60%,#D9663A);text-shadow:none;color:var(--noir);font-size:20px;align-items:center;justify-content:center;text-align:center;padding:24px;transition:filter .4s}
+  .contact .post .legende{padding:0 12px 10px;font-size:13px;line-height:1.45;max-height:6.2em;overflow:hidden;word-break:break-word}
+  .contact .post .legende:empty::before{content:"Votre message s'écrit ici, en direct.";color:var(--gris)}
+  .statut{position:absolute;top:47px;right:14px;transform:translateY(-6px);z-index:3;background:var(--noir);color:var(--blanc);font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;opacity:0;transition:.4s;white-space:nowrap}
+  .ecran.envoi .statut{opacity:1;transform:none}
+  .ecran.publie .statut{background:#1f9d55}
+  .progression{height:3px;background:var(--gris-clair);margin:0 12px;border-radius:3px;overflow:hidden;opacity:0}
+  .progression i{display:block;height:100%;width:0;background:var(--ocre)}
+  .ecran.envoi .progression{opacity:1}.ecran.envoi .progression i{animation:charge 1.6s ease forwards}
+  .ecran.publie .progression{opacity:0}
+  .gros-coeur{position:absolute;left:50%;top:38%;width:90px;height:90px;transform:translate(-50%,-50%) scale(0);fill:var(--blanc);filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));z-index:3;pointer-events:none}
+  .ecran.publie .gros-coeur{animation:pop 1s ease forwards}
+  @keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}25%{transform:translate(-50%,-50%) scale(1.15)}40%{transform:translate(-50%,-50%) scale(.95)}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.1);opacity:0}}
+  .ecran.publie .coeur{fill:#E0245E;stroke:#E0245E;animation:battement .5s .5s}
+  @keyframes battement{50%{transform:scale(1.35)}}
+  .commentaire{margin:0 12px;padding:10px 12px;background:var(--fond-doux);border-radius:12px;font-size:13px;opacity:0;transform:translateY(10px);transition:.5s .9s}
+  .ecran.publie .commentaire{opacity:1;transform:none}
+  .commentaire b{font-weight:700}
+  .merci{display:none;margin-top:24px;padding:22px;border-radius:var(--rayon);background:var(--noir);color:var(--blanc)}
+  .merci strong{color:var(--ocre)}
+  .contact.termine .formulaire{display:none}.contact.termine .merci{display:block;animation:tombe .6s forwards}
+  .contact .ecran{overflow:hidden}
+  .contact .contenu-post{position:absolute;top:86px;left:0;right:0}
+  .contact .post .img{aspect-ratio:1/1}
+  @media (max-width:820px){.contact .conteneur{grid-template-columns:1fr}.formulaire .duo{grid-template-columns:1fr}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .fil{animation:none}.apparait{opacity:1;transform:none}.ouverture{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ouverture" id="ouverture" aria-hidden="true"><div class="logo">Mes réseaux <span>faciles</span></div><div class="barre"><i></i></div></div>
+<header>
+  <div class="conteneur">
+    <a class="logo" href="#">Mes réseaux <span>faciles</span></a>
+    <a class="lien-discret" href="#tarif">Tarif</a>
+  </div>
+</header>
+
+<main>
+  <div class="accroche">
+    <div class="conteneur">
+      <div>
+        <h1>Vos réseaux sociaux <span class="surligne">en pilotage auto</span></h1>
+        <p class="sous">Publiez sans y penser : trois publications par semaine sur Facebook et Instagram, écrites dans votre ton à partir de vos photos et de votre actualité. Vous gardez la main, je m'occupe du reste.</p>
+        <div class="actions">
+          <a class="bouton" href="mailto:thierry@mesreseauxfaciles.com?subject=Je%20souhaite%20commencer">Commencer pour 99 € par mois</a>
+          <a class="bouton secondaire" href="#comment">Comment ça se passe</a>
+        </div>
+        <p class="petit">Sans engagement. Résiliable à tout moment.</p>
+      </div>
+      <div class="scene-tel" aria-label="Exemple de fil Instagram d'un institut">
+        <div class="bulle b1"><b>✓</b>Publication programmée</div>
+        <div class="bulle b2"><b>♥</b>Nouvelle mention J'aime</div>
+        <div class="bulle b3"><b>+</b>Nouvel abonné</div>
+        <div class="telephone"><div class="ecran">
+          <div class="barre-ig">Instagram</div>
+          <div class="fil"><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-08-geste.jpg)">Nouveau : le soin éclat d'hiver</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-09-mardi.jpg)">Une place libre mardi</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-01-kobido.jpg)">Le kobido, lifting japonais</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-07-cartes-cadeaux.jpg)">Les cartes cadeaux</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-03-merci.jpg)">Merci pour cette année</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-08-geste.jpg)">Nouveau : le soin éclat d'hiver</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-09-mardi.jpg)">Une place libre mardi</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-01-kobido.jpg)">Le kobido, lifting japonais</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-07-cartes-cadeaux.jpg)">Les cartes cadeaux</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div><div class="post"><div class="entete"><i></i>Institut Exemple</div><div class="img" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-03-merci.jpg)">Merci pour cette année</div><div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Programmée par Mes réseaux faciles</div></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="fond-noir" id="comment">
+    <div class="conteneur">
+      <h2>Comment ça se passe</h2>
+      <p class="sous">Quinze minutes ensemble pour démarrer, puis presque plus rien à faire.</p>
+      <div class="grille3">
+        <div class="carte apparait">
+          <div class="numero">1</div>
+          <h3>Une visio de 15 minutes pour démarrer</h3>
+          <p>C'est la mise en route, pour tous les clients. Nous connectons ensemble vos pages Facebook et Instagram, sans que vous me donniez vos mots de passe. Vous me dites le ton que vous aimez et m'envoyez quelques photos.</p>
+        </div>
+        <div class="carte apparait retard1">
+          <div class="numero">2</div>
+          <h3>Je prépare vos publications</h3>
+          <p>Chaque semaine, trois publications sont prêtes. Vous les recevez à l'avance, vous les corrigez si besoin, et rien ne part sans votre accord.</p>
+        </div>
+        <div class="carte apparait retard2">
+          <div class="numero">3</div>
+          <h3>Vous suivez les résultats</h3>
+          <p>Chaque mois, un bilan simple : publications parues, personnes touchées, nouveaux abonnés. Vous envoyez de nouvelles photos quand vous voulez.</p>
+        </div>
+      </div>
+      <div class="semaine apparait" aria-label="Exemple de semaine de publications">
+        <h3>Une semaine, par exemple</h3>
+        <div class="jours"><div class="jour">Lun</div><div class="jour j2">Mar<div class="vignette" style="background-image:url(../images/pub-09-mardi.jpg)"></div><span class="ok">✓ Validée</span></div><div class="jour">Mer</div><div class="jour j4">Jeu<div class="vignette" style="background-image:url(../images/pub-06-nouveau-soin.jpg)"></div><span class="ok">✓ Validée</span></div><div class="jour">Ven</div><div class="jour j6">Sam<div class="vignette" style="background-image:url(../images/pub-04-hiver.jpg)"></div><span class="ok">✓ Validée</span></div><div class="jour">Dim</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apport">
+    <div class="conteneur">
+      <h2>Ce que ça vous apporte</h2>
+      <p class="sous">Trois publications par semaine, ce n'est pas un but. C'est le moyen d'obtenir ceci :</p>
+      <div class="apports">
+        <div class="apport apparait">
+          <h3>Un institut qui inspire confiance</h3>
+          <p>Avant de réserver, une cliente regarde votre Instagram. Un compte vivant rassure ; un compte muet depuis des mois fait douter, même si votre agenda est plein.</p>
+        </div>
+        <div class="apport apparait">
+          <h3>On pense à vous au bon moment</h3>
+          <p>Personne ne réserve parce qu'il a vu une publication. On réserve quand on a besoin d'un soin, et on pense alors à l'institut qu'on voit passer chaque semaine.</p>
+        </div>
+        <div class="apport apparait">
+          <h3>Des creux d'agenda qui se remplissent</h3>
+          <p>Une place libre mardi, des cartes cadeaux pour Noël, un nouveau soin : une publication ciblée fait bouger l'agenda là où vous en avez besoin.</p>
+        </div>
+        <div class="apport apparait">
+          <h3>Votre savoir-faire mis en avant</h3>
+          <p>Les semaines sans actualité, je publie des conseils de votre métier, vérifiés et relus par vous. Une cliente qui apprend quelque chose se dit : « elle s'y connaît ».</p>
+        </div>
+      </div>
+      <div class="exemples apparait" aria-label="Exemples de publications">
+        <div class="exemple" role="img" aria-label="Une place libre mardi" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-09-mardi.jpg)">Une place libre mardi</div>
+        <div class="exemple" role="img" aria-label="Les cartes cadeaux de Noël" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-07-cartes-cadeaux.jpg)">Les cartes cadeaux de Noël</div>
+        <div class="exemple" role="img" aria-label="Un nouveau soin" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-06-nouveau-soin.jpg)">Un nouveau soin</div>
+        <div class="exemple" role="img" aria-label="Vos horaires des fêtes" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7)),url(../images/pub-05-horaires.jpg)">Vos horaires des fêtes</div>
+      </div>
+      <p class="exemples-note">Photos d'illustration créées pour l'exemple. Pour votre institut, je pars de vos propres photos.</p>
+      <div class="calcul apparait">
+        <div class="gros"><span class="compteur" data-fin="99">99</span> € = <span class="compteur" data-fin="2">2</span> soins</div>
+        <div><p><strong>Une ou deux clientes de plus par mois suffisent à rembourser l'abonnement.</strong> Et une cliente qui revient, elle revient souvent.</p></div>
+      </div>
+      <p class="honnete">Pour être honnête avec vous : personne ne peut garantir un nombre de nouvelles clientes. Ce que je vous propose, c'est de choisir ensemble un objectif chaque mois (remplir les mardis, vendre des cartes cadeaux…) et de le suivre dans votre bilan mensuel. Au bout de trois mois, vous savez si ça marche pour vous.</p>
+    </div>
+  </section>
+
+  <section id="tarif">
+    <div class="conteneur">
+      <h2>Un tarif simple</h2>
+      <p class="sous">Un seul abonnement, sans frais de mise en route ni engagement. Le premier mois est offert.</p>
+      <div class="prix">
+        <div class="offre principale apparait">
+          <h3>L'abonnement</h3>
+          <div class="montant">99 € <small>par mois</small></div>
+          <ul>
+            <li>3 publications par semaine</li>
+            <li>Facebook et Instagram</li>
+            <li>Textes écrits dans votre ton, même le second degré</li>
+            <li>Visuels adaptés à votre institut</li>
+            <li>Conseils beauté de votre métier, vérifiés</li>
+            <li>Un objectif suivi chaque mois</li>
+            <li>Rien ne part sans votre accord</li>
+            <li>Bilan mensuel</li>
+            <li>Résiliable à tout moment</li>
+          </ul>
+          <a class="bouton" href="mailto:thierry@mesreseauxfaciles.com?subject=Je%20souhaite%20commencer">Commencer</a>
+        </div>
+        <div class="offre apparait retard1">
+          <h3>La mise en route</h3>
+          <div class="montant">0 € <small>incluse</small></div>
+          <p class="gratuit">Une visio de 15 minutes, juste après votre inscription.</p>
+          <ul>
+            <li>Connexion de vos pages, ensemble et en sécurité</li>
+            <li>Le ton de vos publications</li>
+            <li>Vos premières photos</li>
+            <li>Vos services, vos horaires, vos offres du moment</li>
+          </ul>
+          <a class="bouton secondaire" href="#contact">Une question avant ?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emplacement du prénom et de la photo : changer le prénom dans le h2, remplacer .photo-vide par la photo -->
+  <section class="fond-doux moi">
+    <div class="conteneur">
+      <img class="photo" src="../thierry-440.jpg" width="200" height="200" alt="Thierry, de Mes réseaux faciles">
+      <div>
+        <h2>Bonjour, je suis <span class="prenom">Thierry</span></h2>
+        <p>Je m'occupe des réseaux sociaux des instituts de beauté du Nord et du Pas-de-Calais. Vous me parlez de votre métier, je prépare vos publications et je les programme. Vous gardez du temps pour vos clientes.</p>
+        <p>Une question ? Écrivez-moi, je vous réponds moi-même.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="conteneur">
+      <h2>Vos questions</h2>
+      <details>
+        <summary>Pourquoi une visio pour démarrer ?</summary>
+        <p>Pour connecter vos pages Facebook et Instagram ensemble, pas à pas. Vous restez à votre écran et validez vous-même l'accès : vous ne me donnez jamais vos mots de passe. C'est aussi le moment de me dire comment vous parlez à vos clientes. Ce n'est pas un rendez-vous commercial.</p>
+      </details>
+      <details>
+        <summary>Je n'ai pas le temps de prendre des photos.</summary>
+        <p>Quelques photos par mois suffisent. Entre deux envois, je publie aussi des contenus qui n'en demandent pas : horaires, offres du moment, saisons, conseils de votre métier, événements de votre ville.</p>
+      </details>
+      <details>
+        <summary>Qui écrit les publications ?</summary>
+        <p>Je les prépare pour vous, avec des outils réglés sur votre institut et sur votre façon de parler. Au départ, vous me dites vos expressions, ce que vous aimez dire et ce que vous ne direz jamais. Ensuite, chaque correction que vous faites affine le style des publications suivantes. Le résultat vous ressemble.</p>
+      </details>
+      <details>
+        <summary>Je peux choisir le ton de mes publications ?</summary>
+        <p>Oui, c'est même le point de départ. Chaleureux, sérieux, enthousiaste, plein d'humour, second degré assumé : vos publications parlent comme vous. Si vos clientes vous connaissent pour vos jeux de mots, elles les retrouveront. Vous pouvez changer de ton à tout moment.</p>
+      </details>
+      <details>
+        <summary>Est-ce que je garde le contrôle de mes pages ?</summary>
+        <p>Oui. Vos pages restent les vôtres, vous gardez tous vos accès. Vous pouvez retirer mon accès à tout moment depuis vos réglages Facebook et Instagram.</p>
+      </details>
+      <details>
+        <summary>Comment résilier ?</summary>
+        <p>En un clic depuis le lien reçu à l'inscription, ou par simple mail. L'abonnement s'arrête à la fin du mois en cours, sans frais.</p>
+      </details>
+      <details>
+        <summary>Je n'ai pas encore de page Facebook ou Instagram.</summary>
+        <p>Pas de souci : pendant la visio de mise en route, je vous montre comment les créer en quelques minutes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="conteneur">
+      <div>
+        <h2>Écrivez-moi</h2>
+        <p class="sous">Une question, une hésitation, une envie de voir ce que ça donnerait pour votre institut ? Je vous réponds moi-même.</p>
+        <form class="formulaire" id="formulaire">
+          <div class="duo">
+            <label>Votre prénom<input name="prenom" id="f-prenom" autocomplete="given-name" required></label>
+            <label>Votre institut<input name="institut" id="f-institut" autocomplete="organization"></label>
+          </div>
+          <div class="duo">
+            <label>Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
+            <label>Votre ville<input name="ville" id="f-ville" autocomplete="address-level2"></label>
+          </div>
+          <label>Votre message<textarea name="message" id="f-message" required></textarea></label>
+          <label class="consent"><input type="checkbox" required>J'accepte que mes informations servent uniquement à répondre à ma demande.</label>
+          <button class="bouton" type="submit">Envoyer mon message</button>
+        </form>
+        <div class="merci" id="merci" role="status"></div>
+      </div>
+      <div class="scene-tel">
+        <div class="telephone"><div class="ecran" id="ecran-contact">
+          <div class="barre-ig">Instagram</div>
+          <div class="statut" id="statut">Publication en cours…</div>
+          <div class="contenu-post">
+            <div class="post">
+              <div class="entete"><i></i><span id="p-institut">Votre institut</span></div>
+              <div class="img" id="p-titre">Bonjour Thierry !</div>
+              <div class="progression"><i></i></div>
+              <div class="bas"><svg class="coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="p-aime">Soyez la première à aimer</span></div>
+              <div class="legende" id="p-legende"></div>
+              <div class="commentaire" id="p-commentaire"></div>
+            </div>
+          </div>
+          <svg class="gros-coeur" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final fond-noir">
+    <div class="conteneur">
+      <h2>Prête à montrer votre institut ?</h2>
+      <p class="sous">Inscrivez-vous, puis choisissez l'heure de votre visio de mise en route.</p>
+      <div class="actions">
+        <a class="bouton" href="mailto:thierry@mesreseauxfaciles.com?subject=Je%20souhaite%20commencer">Commencer pour 99 € par mois</a>
+        <a class="bouton secondaire" href="#contact">Écrire à Thierry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <div>Mes réseaux faciles, un service Studio TYC</div>
+    <div><a href="mailto:thierry@mesreseauxfaciles.com">Contact</a> · <a href="../desinscription.html" target="_blank" rel="noopener">Désinscription</a> · <a href="../mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a> · <a href="../conditions-generales.html" target="_blank" rel="noopener">Conditions générales</a></div>
+  </div>
+</footer>
+
+<script>
+// Ouverture : une seule fois par visite
+(function(){
+  var o=document.getElementById('ouverture');
+  if(sessionStorage.getItem('vu')){o.remove();return}
+  sessionStorage.setItem('vu','1');
+  setTimeout(function(){o.classList.add('fini');setTimeout(function(){o.remove()},600)},1250);
+})();
+
+// Apparitions et compteurs au défilement
+var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function compte(el){
+  var fin=+el.dataset.fin,t0=null;
+  if(calme){el.textContent=fin;return}
+  function pas(t){if(!t0)t0=t;var k=Math.min((t-t0)/1200,1);el.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(pas)}
+  el.textContent=0;requestAnimationFrame(pas);
+}
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  e.target.classList.add('vu');
+  e.target.querySelectorAll('.compteur').forEach(compte);
+  obs.unobserve(e.target);
+})},{threshold:.2});
+document.querySelectorAll('.apparait').forEach(function(el){obs.observe(el)});
+
+// Contact : le message s'écrit dans la publication, puis se publie
+(function(){
+  var f=document.getElementById('formulaire'),ecran=document.getElementById('ecran-contact');
+  var $=function(id){return document.getElementById(id)};
+  function maj(){
+    var prenom=$('f-prenom').value.trim(),inst=$('f-institut').value.trim(),ville=$('f-ville').value.trim();
+    $('p-institut').textContent=(inst||'Votre institut')+(ville?' · '+ville:'');
+    $('p-titre').textContent=prenom?'Bonjour Thierry, c\'est '+prenom+' !':'Bonjour Thierry !';
+    $('p-legende').textContent=$('f-message').value;
+  }
+  f.addEventListener('input',maj);
+  // Envoi : à relier au webhook n8n avant la mise en ligne (pour l'essai, rien n'est envoyé)
+  function envoyer(donnees){return new Promise(function(ok){setTimeout(ok,1600)})}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();maj();
+    var d=Object.fromEntries(new FormData(f)),prenom=d.prenom.trim();
+    f.querySelector('button').disabled=true;
+    ecran.classList.add('envoi');
+    if(innerWidth<820)ecran.scrollIntoView({behavior:'smooth',block:'center'});
+    envoyer(d).then(function(){
+      ecran.classList.add('publie');
+      $('statut').textContent='✓ Message reçu';
+      $('p-aime').textContent='Aimé par Thierry';
+      $('p-commentaire').innerHTML='<b>thierry</b> ';
+      $('p-commentaire').appendChild(document.createTextNode('Merci '+prenom+', je vous réponds moi-même très vite.'));
+      var m=$('merci');m.innerHTML='<strong></strong><br>Votre message est bien arrivé. Je vous réponds moi-même, à l\'adresse indiquée.';
+      m.querySelector('strong').textContent='Merci '+prenom+' !';
+      document.getElementById('contact').classList.add('termine');
+    });
+  });
+})();
+</script>
+</body>
+</html>
