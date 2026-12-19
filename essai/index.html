@@ -422,6 +422,7 @@
             <label>Votre ville<input name="ville" id="f-ville" autocomplete="address-level2"></label>
           </div>
           <label>Votre message<textarea name="message" id="f-message" required></textarea></label>
+          <input name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <label class="consent"><input type="checkbox" required>J'accepte que mes informations servent uniquement à répondre à ma demande.</label>
           <button class="bouton" type="submit">Envoyer mon message</button>
         </form>
@@ -502,8 +503,12 @@ document.querySelectorAll('.apparait').forEach(function(el){obs.observe(el)});
     $('p-legende').textContent=$('f-message').value;
   }
   f.addEventListener('input',maj);
-  // Envoi : à relier au webhook n8n avant la mise en ligne (pour l'essai, rien n'est envoyé)
-  function envoyer(donnees){return new Promise(function(ok){setTimeout(ok,1600)})}
+  // Envoi vers n8n (workflow « MRF · Formulaire de contact du site »), qui transmet le message par mail
+  function envoyer(donnees){
+    var envoi=fetch('https://n8n.boostyourlife.me/webhook/mrf-contact',{method:'POST',body:new URLSearchParams(donnees)})
+      .then(function(r){if(!r.ok)throw new Error(r.status)});
+    return Promise.all([envoi,new Promise(function(ok){setTimeout(ok,1600)})]);
+  }
   f.addEventListener('submit',function(ev){
     ev.preventDefault();maj();
     var d=Object.fromEntries(new FormData(f)),prenom=d.prenom.trim();
@@ -516,9 +521,13 @@ document.querySelectorAll('.apparait').forEach(function(el){obs.observe(el)});
       $('p-aime').textContent='Aimé par Thierry';
       $('p-commentaire').innerHTML='<b>thierry</b> ';
       $('p-commentaire').appendChild(document.createTextNode('Merci '+prenom+', je vous réponds moi-même très vite.'));
-      var m=$('merci');m.innerHTML='<strong></strong><br>Votre message est bien arrivé. Je vous réponds moi-même, à l\'adresse indiquée.';
+      var m=$('merci');m.style.display='';m.innerHTML='<strong></strong><br>Votre message est bien arrivé. Je vous réponds moi-même, à l\'adresse indiquée.';
       m.querySelector('strong').textContent='Merci '+prenom+' !';
       document.getElementById('contact').classList.add('termine');
+    }).catch(function(){
+      ecran.classList.remove('envoi');
+      f.querySelector('button').disabled=false;
+      $('merci').style.display='block';$('merci').textContent='Le message n\'est pas parti. Réessayez dans un instant, ou écrivez à thierry@mesreseauxfaciles.com.';
     });
   });
 })();
