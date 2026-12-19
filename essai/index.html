@@ -505,7 +505,7 @@ document.querySelectorAll('.apparait').forEach(function(el){obs.observe(el)});
   f.addEventListener('input',maj);
   // Envoi : Web3Forms d'abord (dès que la clé est collée ci-dessous), n8n en secours.
   // La clé Web3Forms est publique par conception : elle peut rester visible dans la page.
-  var CLE_WEB3FORMS='A_REMPLACER_PAR_LA_CLE_WEB3FORMS';
+  var CLE_WEB3FORMS='679bd269-4d4a-49db-8cee-d343c21e10e3';
   function parWeb3Forms(d){
     return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({access_key:CLE_WEB3FORMS,subject:'Site · Message de '+d.prenom+(d.institut?' ('+d.institut+')':''),
