@@ -503,10 +503,25 @@ document.querySelectorAll('.apparait').forEach(function(el){obs.observe(el)});
     $('p-legende').textContent=$('f-message').value;
   }
   f.addEventListener('input',maj);
-  // Envoi vers n8n (workflow « MRF · Formulaire de contact du site »), qui transmet le message par mail
-  function envoyer(donnees){
-    var envoi=fetch('https://n8n.boostyourlife.me/webhook/mrf-contact',{method:'POST',body:new URLSearchParams(donnees)})
+  // Envoi : Web3Forms d'abord (dès que la clé est collée ci-dessous), n8n en secours.
+  // La clé Web3Forms est publique par conception : elle peut rester visible dans la page.
+  var CLE_WEB3FORMS='A_REMPLACER_PAR_LA_CLE_WEB3FORMS';
+  function parWeb3Forms(d){
+    return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:CLE_WEB3FORMS,subject:'Site · Message de '+d.prenom+(d.institut?' ('+d.institut+')':''),
+        from_name:'Formulaire mesreseauxfaciles.fr',replyto:d.email,'Prénom':d.prenom,Institut:d.institut||'non indiqué',
+        Ville:d.ville||'non indiquée',email:d.email,message:d.message})})
+      .then(function(r){if(r.status!==200)throw new Error(r.status)});
+  }
+  function parN8n(d){
+    return fetch('https://n8n.boostyourlife.me/webhook/mrf-contact',{method:'POST',body:new URLSearchParams(d)})
       .then(function(r){if(!r.ok)throw new Error(r.status)});
+  }
+  function envoyer(d){
+    var envoi;
+    if(d.site_web)envoi=Promise.resolve();
+    else if(CLE_WEB3FORMS.indexOf('A_REMPLACER')===0)envoi=parN8n(d);
+    else envoi=parWeb3Forms(d).catch(function(){return parN8n(d)});
     return Promise.all([envoi,new Promise(function(ok){setTimeout(ok,1600)})]);
   }
   f.addEventListener('submit',function(ev){
